@@ -4,16 +4,16 @@ Remote support for OneDot Systems: https://help.onedotsystems.com.
 This is an AGPL-3.0 RustDesk source fork, not a RustDesk-endorsed product.
 The globe/circuit logo was supplied by OneDot Systems; its PNG transparency is
 preserved. SVG placeholders are not used. The Windows ICO is a format conversion.
-Upstream base: 1.5.0, commit fada664df7a294d1d1a9ca3e7cd3637069122f17.
+Upstream base: 1.5.5, commit c8fcee54fa301850cbe22190e0c2dc38ba4f67bf.
 The original LICENCE, copyright and About license notices are retained.
 Source: https://github.com/wmramos/ODSremote.
 
 ## Windows Editions
 
-- **Quick Support** (`ODSremote-1.5.0-windows-x64-qs.exe`): portable, incoming-only, requires local
+- **Quick Support** (`ODSremote-1.5.5-windows-x64-qs.exe`): portable, incoming-only, requires local
   approval. Installation and account login are disabled. Uses its own
   `ODSremoteQS` configuration and IPC identity, separate from the Agent.
-- **Agent** (`ODSremote-1.5.0-windows-x64-agent-install.exe`): shows an installation dialog.
+- **Agent** (`ODSremote-1.5.5-windows-x64-agent-install.exe`): shows an installation dialog.
   An authorized installation provides the normal Windows background service.
   Starts with click approval; unattended access must be explicitly configured by
   the device owner using the client's password and approval settings.
@@ -35,10 +35,10 @@ Renaming an executable cannot enable installation in the Quick Support profile.
 Release numbers follow the upstream RustDesk version in the root `Cargo.toml`,
 read using the existing `build.py` version helper. Current release naming:
 
-- Release title: **ODSremote 1.5.0**.
-- Release tag: **odsremote-v1.5.0** (separate from inherited upstream tags).
-- Quick Support: `ODSremote-1.5.0-windows-x64-qs.exe`.
-- Agent: `ODSremote-1.5.0-windows-x64-agent-install.exe`.
+- Release title: **ODSremote 1.5.5**.
+- Release tag: **odsremote-v1.5.5** (separate from inherited upstream tags).
+- Quick Support: `ODSremote-1.5.5-windows-x64-qs.exe`.
+- Agent: `ODSremote-1.5.5-windows-x64-agent-install.exe`.
 
 The workflow derives artifact names, file names, wrapper metadata and its release
 summary from this single version. Updating the upstream base updates these names
