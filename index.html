@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OneDot Systems | ODSremote Support</title>
+  <meta name="description" content="Connect with a OneDot Systems technician using ODSremote. Run the zero-install Quick Support tool for a one-time session or install the Full Support Agent for ongoing IT management.">
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+  <style>
+    :root {
+      --navy: #0b2b4d;
+      --navy-deep: #071e38;
+      --blue: #0b5cab;
+      --blue-hover: #094b8c;
+      --blue-soft: #eaf3fc;
+      --teal: #0e7c7b;
+      --teal-soft: #e6f6f5;
+      --amber: #9a5b00;
+      --amber-soft: #fff8eb;
+      --amber-border: #f0cf8c;
+      --bg: #ffffff;
+      --page-bg: #f7fafd;
+      --soft: #f4f8fc;
+      --code-bg: #eef3f8;
+      --line: #d9e2ec;
+      --text: #1d2733;
+      --muted: #4b5c71;
+      --subtle: #6b7c93;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(11, 43, 77, 0.06);
+      --shadow-md: 0 10px 28px rgba(11, 43, 77, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f3f7fc 0%, #ffffff 340px);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--navy);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--subtle);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .phone-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--soft);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .phone-link:hover {
+      background: var(--blue-soft);
+      border-color: #b7d3f0;
+      text-decoration: none;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--blue);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background: var(--blue-soft);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 28px;
+      text-align: center;
+    }
+
+    .release-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--navy);
+      border: 1px solid #c5dcf5;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .release-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 680px;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+
+    /* Primary Two-Path Cards */
+    .editions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin: 28px 0 20px;
+    }
+
+    .edition-card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .edition-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .edition-card.featured {
+      border-color: var(--blue);
+      box-shadow: 0 10px 30px rgba(11, 92, 171, 0.11);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .badge-secondary {
+      background: var(--soft);
+      color: var(--navy);
+      border: 1px solid var(--line);
+    }
+
+    .platform-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--subtle);
+      background: var(--soft);
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .edition-card h2 {
+      margin: 4px 0 8px;
+      font-size: 1.45rem;
+      font-weight: 750;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+
+    .edition-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .check-icon {
+      flex: 0 0 18px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--teal-soft);
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      color: #ffffff;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-deep);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--blue);
+      border-color: #b7d1ec;
+    }
+
+    .btn-outline:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue-hover);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-row .btn {
+      flex: 1 1 auto;
+    }
+
+    .file-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--subtle);
+      padding-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .file-meta code {
+      font-family: Consolas, "Cascadia Code", ui-monospace, monospace;
+      font-size: 0.78rem;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--navy);
+    }
+
+    /* SmartScreen Notice */
+    .notice-banner {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid #d97706;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin: 14px 0 34px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.93rem;
+      color: #4a3208;
+    }
+
+    .notice-icon {
+      font-size: 1.25rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .notice-banner strong {
+      color: #362204;
+    }
+
+    /* Section Headings */
+    .section {
+      margin: 38px 0;
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      font-weight: 750;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+
+    .section-subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Step Guide */
+    .steps-panel {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .tab-btn:not(.active):hover {
+      background: var(--blue-soft);
+      color: var(--navy);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .steps-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .step-item {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .step-item h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .step-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Secondary Platforms & Tech Tools */
+    .secondary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .mini-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mini-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .mini-card .btn {
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+
+    /* Code & Verification Block */
+    .callout {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-top: 18px;
+    }
+
+    .callout-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      overflow-x: auto;
+    }
+
+    .code-row code {
+      font-family: Consolas, "Cascadia Code", ui-monospace, monospace;
+      font-size: 0.82rem;
+      color: var(--navy);
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      border: 1px solid #b7d1ec;
+      background: #ffffff;
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--blue-soft);
+    }
+
+    details.verify-box {
+      margin-top: 18px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+    }
+
+    details.verify-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.93rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.verify-box summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    details.verify-box[open] summary::after {
+      content: "−";
+    }
+
+    .checksum-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.84rem;
+    }
+
+    .checksum-table th,
+    .checksum-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .checksum-table th {
+      color: var(--navy);
+      font-weight: 700;
+      background: var(--soft);
+    }
+
+    .checksum-table code {
+      font-family: Consolas, "Cascadia Code", ui-monospace, monospace;
+      font-size: 0.78rem;
+      word-break: break-all;
+      color: var(--text);
+    }
+
+    /* Security Trust Strip */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin: 28px 0;
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .trust-item span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Bottom Helpdesk CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, #103c6b 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 32px 30px;
+      margin: 34px 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+
+    .cta-banner h2 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      color: #ffffff;
+    }
+
+    .cta-banner p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 540px;
+      font-size: 0.96rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--navy);
+    }
+
+    .btn-white:hover {
+      background: #eaf3fc;
+      color: var(--navy-deep);
+    }
+
+    .btn-ghost-white {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-ghost-white:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 40px;
+      text-align: center;
+      color: var(--subtle);
+      font-size: 0.85rem;
+    }
+
+    footer p {
+      margin: 4px 0;
+    }
+
+    @media (max-width: 860px) {
+      .editions-grid,
+      .steps-list,
+      .secondary-grid,
+      .trust-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .edition-card {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        padding: 10px 0;
+      }
+
+      .hero {
+        padding: 30px 0 20px;
+      }
+
+      .cta-banner {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <img src="./assets/logo.png" alt="OneDot Systems logo">
+        <div class="brand-text">
+          <span class="brand-name">OneDot Systems</span>
+          <span class="brand-sub">ODSremote Support</span>
+        </div>
+      </a>
+      <nav class="topbar-actions" aria-label="Quick links">
+        <a class="nav-link" href="#how-it-works">How it works</a>
+        <a class="nav-link" href="https://helpdesk.onedotsystems.com/" target="_blank" rel="noopener">Help Desk</a>
+        <a class="phone-link" href="tel:+19543271490">Call (954) 327-1490</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="release-pill" id="releasePill">
+        <span class="release-dot" aria-hidden="true"></span>
+        <span id="releaseLabel">ODSremote v1.5.0 · Direct OneDot Systems Relay</span>
+      </div>
+      <h1>Get Remote Support in Seconds</h1>
+      <p>
+        Choose <strong>Quick Support</strong> to start a one-time session with zero installation, or download the
+        <strong>Full Support Agent</strong> for managed computers that need ongoing IT assistance.
+      </p>
+    </section>
+
+    <!-- Primary Client Options -->
+    <section class="editions-grid" aria-label="Windows ODSremote downloads">
+      <!-- Zero-Install Quick Support -->
+      <article class="edition-card featured">
+        <div class="card-header">
+          <span class="badge badge-primary">Zero Install · Recommended</span>
+          <span class="platform-tag">Windows 10 / 11 (64-bit)</span>
+        </div>
+        <h2>Quick Support (Portable)</h2>
+        <p class="edition-desc">
+          Best for one-time troubleshooting. Double-click to run—nothing is permanently installed on your computer.
+        </p>
+        <ul class="feature-list">
+          <li><span class="check-icon">✓</span><span><strong>Zero installation</strong> — runs directly without installing a background service</span></li>
+          <li><span class="check-icon">✓</span><span><strong>You stay in control</strong> — incoming-only, requires your click approval every session</span></li>
+          <li><span class="check-icon">✓</span><span><strong>Ends when closed</strong> — close the window when done and remote access stops immediately</span></li>
+          <li><span class="check-icon">✓</span><span><strong>Pre-configured</strong> — connects securely to OneDot Systems' private relay automatically</span></li>
+        </ul>
+        <div class="card-actions">
+          <a
+            id="qsDownloadBtn"
+            class="btn btn-primary"
+            href="https://github.com/wmramos/ODSremote/releases/download/odsremote-v1.5.0/ODSremote-1.5.0-windows-x64-qs.exe"
+          >
+            Download Quick Support (Zero-Install)
+          </a>
+          <div class="file-meta">
+            <code id="qsFileName">ODSremote-1.5.0-windows-x64-qs.exe</code>
+            <span id="qsFileSize">25.3 MB</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Full Support Agent -->
+      <article class="edition-card">
+        <div class="card-header">
+          <span class="badge badge-secondary">Full Install · Managed PCs</span>
+          <span class="platform-tag">Windows 10 / 11 (64-bit)</span>
+        </div>
+        <h2>ODSremote Support Agent</h2>
+        <p class="edition-desc">
+          Best for business workstations and managed devices that receive ongoing support or scheduled maintenance.
+        </p>
+        <ul class="feature-list">
+          <li><span class="check-icon">✓</span><span><strong>Full Windows service</strong> — supports UAC prompts, admin tasks, and reboots cleanly</span></li>
+          <li><span class="check-icon">✓</span><span><strong>Click approval by default</strong> — unattended access is optional and controlled by you</span></li>
+          <li><span class="check-icon">✓</span><span><strong>Instant launch links</strong> — registers <code>odsremote://</code> for quick technician sessions</span></li>
+          <li><span class="check-icon">✓</span><span><strong>Pre-configured</strong> — automatically points to OneDot Systems' dedicated server</span></li>
+        </ul>
+        <div class="card-actions">
+          <div class="btn-row">
+            <a
+              id="agentDownloadBtn"
+              class="btn btn-navy"
+              href="https://github.com/wmramos/ODSremote/releases/download/odsremote-v1.5.0/ODSremote-1.5.0-windows-x64-agent-install.exe"
+            >
+              Download Full Agent Installer
+            </a>
+          </div>
+          <a class="btn btn-outline" href="odsremote://">
+            Already installed? Open ODSremote
+          </a>
+          <div class="file-meta">
+            <code id="agentFileName">ODSremote-1.5.0-windows-x64-agent-install.exe</code>
+            <span id="agentFileSize">25.3 MB</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Windows SmartScreen Note -->
+    <div class="notice-banner" id="smartscreenNotice" role="note">
+      <div class="notice-icon" aria-hidden="true">🛡️</div>
+      <div>
+        <strong>Windows Defender SmartScreen notice:</strong> If Windows displays <em>"Windows protected your PC"</em>
+        when opening ODSremote, click <strong>More info</strong> and then choose <strong>Run anyway</strong>. Only run
+        ODSremote while actively speaking with a verified OneDot Systems technician.
+      </div>
+    </div>
+
+    <!-- Step-by-Step Instructions -->
+    <section class="section" id="how-it-works">
+      <h2 class="section-title">How to Start Your Support Session</h2>
+      <p class="section-subtitle">Select the option you downloaded below for quick step-by-step instructions.</p>
+
+      <div class="steps-panel">
+        <div class="tabs" role="tablist" aria-label="Setup guide tabs">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="qs">Zero-Install Quick Support</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="agent">Full Support Agent</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="mac">macOS</button>
+        </div>
+
+        <div class="tab-content active" id="tab-qs" role="tabpanel">
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <h3>Download &amp; Open</h3>
+              <p>Click <strong>Download Quick Support (Zero-Install)</strong> above, then open the downloaded <code>-qs.exe</code> file from your browser bar or Downloads folder.</p>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <h3>Share Your ID</h3>
+              <p>Read or message the <strong>9-digit ID</strong> displayed on screen to your OneDot Systems technician. You do not need to create an account.</p>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <h3>Click Accept</h3>
+              <p>When your technician connects, click <strong>Accept</strong>. When the session is finished, simply close the window to end access.</p>
+            </li>
+          </ol>
+
+          <div class="callout">
+            <div class="callout-label">Optional: Launch Zero-Install directly from PowerShell (downloads to Desktop &amp; opens)</div>
+            <div class="code-row">
+              <code id="psQuickCmd">powershell -NoProfile -ExecutionPolicy Bypass -Command "$p = Join-Path $env:USERPROFILE 'Desktop\ODSremote-QuickSupport.exe'; Invoke-WebRequest 'https://github.com/wmramos/ODSremote/releases/download/odsremote-v1.5.0/ODSremote-1.5.0-windows-x64-qs.exe' -OutFile $p; Start-Process $p"</code>
+              <button class="copy-btn" type="button" data-copy="psQuickCmd">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-agent" role="tabpanel">
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <h3>Run the Installer</h3>
+              <p>Download and open <code>-agent-install.exe</code>. Click <strong>Install</strong> and approve the Windows administrator prompt (<strong>Yes</strong>).</p>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <h3>Confirm Your ID</h3>
+              <p>Once installed, ODSremote opens automatically and connects to <code>rust.onedotsystems.com</code>. Share your <strong>Device ID</strong> with your technician.</p>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <h3>Approve or Enable Unattended</h3>
+              <p>Click <strong>Accept</strong> when your technician connects. For managed PCs, your technician can walk you through optional permanent password settings.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tab-content" id="tab-mac" role="tabpanel">
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <h3>Download macOS Support</h3>
+              <p>Download <code>OneDot-Support-macOS.command</code> below. In Finder, right-click the file, select <strong>Open</strong>, and enter your Mac password if prompted.</p>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <h3>Allow Screen &amp; Control Access</h3>
+              <p>Open <strong>System Settings → Privacy &amp; Security</strong> and enable the support app under <em>Accessibility</em>, <em>Screen Recording</em>, and <em>Input Monitoring</em>.</p>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <h3>Share Your ID</h3>
+              <p>Read the ID shown in the window to your technician and click <strong>Accept</strong> when they connect.</p>
+            </li>
+          </ol>
+
+          <div class="callout">
+            <div class="callout-label">macOS Terminal quick install</div>
+            <div class="code-row">
+              <code id="macTermCmd">curl -fsSL https://help.onedotsystems.com/downloads/macos/install-onedot-support.sh | sudo bash</code>
+              <button class="copy-btn" type="button" data-copy="macTermCmd">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other Platforms & Technician Tools -->
+    <section class="section" aria-label="Additional options">
+      <h2 class="section-title">Other Platforms &amp; Tools</h2>
+      <p class="section-subtitle">Supporting a Mac, managing an enterprise rollout, or connecting as a technician?</p>
+
+      <div class="secondary-grid">
+        <article class="mini-card">
+          <h3>macOS Support</h3>
+          <p>Intel and Apple Silicon Macs (macOS 11 or later). Installs and configures OneDot Systems remote support.</p>
+          <a class="btn btn-outline" href="https://help.onedotsystems.com/downloads/macos/OneDot-Support-macOS.command">
+            Download for macOS
+          </a>
+        </article>
+
+        <article class="mini-card">
+          <h3>Technician Web Client</h3>
+          <p>For OneDot Systems technicians. Connect to managed devices directly from your browser without installing software.</p>
+          <a class="btn btn-outline" href="https://rust.onedotsystems.com/webclient/" target="_blank" rel="noopener">
+            Open Web Client
+          </a>
+        </article>
+
+        <article class="mini-card">
+          <h3>Source &amp; Release Archive</h3>
+          <p>View open-source AGPL-3.0 code, SHA-256 verification files, and release notes on GitHub.</p>
+          <a id="githubReleaseBtn" class="btn btn-outline" href="https://github.com/wmramos/ODSremote/releases/tag/odsremote-v1.5.0" target="_blank" rel="noopener">
+            View GitHub Releases
+          </a>
+        </article>
+      </div>
+
+      <!-- Checksums & Verification -->
+      <details class="verify-box">
+        <summary>SHA-256 Verification &amp; Release Details (for IT Administrators)</summary>
+        <table class="checksum-table">
+          <thead>
+            <tr>
+              <th>Edition</th>
+              <th>Filename</th>
+              <th>SHA-256 Checksum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Quick Support (Zero-Install)</td>
+              <td><code id="sumQsName">ODSremote-1.5.0-windows-x64-qs.exe</code></td>
+              <td><code id="sumQsHash">25506c8453000696e12ceb54696d4965e77db0589986b940425d9835d7262c73</code></td>
+            </tr>
+            <tr>
+              <td>Full Support Agent</td>
+              <td><code id="sumAgentName">ODSremote-1.5.0-windows-x64-agent-install.exe</code></td>
+              <td><code id="sumAgentHash">de22eb5a37b65525190b6e7ab15dc62130f1a9bdd6d0a7d3549d67977ea4cbbb</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip" aria-label="Security highlights">
+      <div class="trust-item">
+        <strong>Private OneDot Relay</strong>
+        <span>Traffic connects exclusively through <code>rust.onedotsystems.com</code> with pinned public-key encryption.</span>
+      </div>
+      <div class="trust-item">
+        <strong>No Embedded Passwords</strong>
+        <span>Zero shared remote-access credentials are built into either executable. You approve every connection.</span>
+      </div>
+      <div class="trust-item">
+        <strong>Open-Source Transparency</strong>
+        <span>Built from an audited AGPL-3.0 RustDesk fork with verifiable SHA-256 release checksums.</span>
+      </div>
+    </section>
+
+    <!-- Help Desk Banner -->
+    <section class="cta-banner" aria-label="Help Desk">
+      <div>
+        <h2>Need more than a quick fix?</h2>
+        <p>Open a support ticket and our technicians will follow up. You can track every request directly in the OneDot Help Desk.</p>
+      </div>
+      <div class="cta-buttons">
+        <a class="btn btn-white" href="https://helpdesk.onedotsystems.com/#customer_ticket_new" target="_blank" rel="noopener">
+          Create a Ticket
+        </a>
+        <a class="btn btn-ghost-white" href="https://helpdesk.onedotsystems.com/" target="_blank" rel="noopener">
+          Help Desk Portal
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        &copy; <span id="year">2026</span> OneDot Systems &middot;
+        <a href="mailto:support@onedotsystems.com">support@onedotsystems.com</a> &middot;
+        <a href="tel:+19543271490">(954) 327-1490</a>
+      </p>
+      <p>
+        ODSremote is an AGPL-3.0 open-source fork based on RustDesk, operated independently by OneDot Systems.
+        <a href="https://github.com/wmramos/ODSremote" target="_blank" rel="noopener">Source &amp; License</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Interactive tabs
+      var tabButtons = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".tab-content");
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-tab");
+          tabButtons.forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+            b.setAttribute("aria-selected", b === btn ? "true" : "false");
+          });
+          tabPanels.forEach(function (panel) {
+            panel.classList.toggle("active", panel.id === "tab-" + target);
+          });
+        });
+      });
+
+      // Copy buttons
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var codeEl = document.getElementById(btn.getAttribute("data-copy"));
+          if (!codeEl) return;
+          navigator.clipboard.writeText(codeEl.textContent.trim()).then(function () {
+            var orig = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(function () { btn.textContent = orig; }, 1800);
+          });
+        });
+      });
+
+      // Automatically sync with the latest wmramos/ODSremote release on GitHub
+      // Falls back seamlessly to the hardcoded odsremote-v1.5.0 links if offline or rate-limited.
+      function formatMB(bytes) {
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
+      fetch("https://api.github.com/repos/wmramos/ODSremote/releases?per_page=5", {
+        headers: { "Accept": "application/vnd.github+json" }
+      })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (releases) {
+          if (!Array.isArray(releases) || releases.length === 0) return;
+          var release = releases.find(function (r) {
+            return !r.draft && r.tag_name && r.tag_name.indexOf("odsremote-v") === 0;
+          }) || releases[0];
+          if (!release || !Array.isArray(release.assets)) return;
+
+          var qsAsset = release.assets.find(function (a) { return /-qs\.exe$/i.test(a.name); });
+          var agentAsset = release.assets.find(function (a) { return /-agent-install\.exe$/i.test(a.name); });
+          var sumsAsset = release.assets.find(function (a) { return a.name === "SHA256SUMS.txt"; });
+
+          var ver = (release.tag_name || "").replace(/^odsremote-/i, "") || release.name;
+          var pill = document.getElementById("releaseLabel");
+          if (pill && ver) {
+            pill.textContent = "ODSremote " + ver + (release.prerelease ? " (Preview)" : "") + " · Direct OneDot Systems Relay";
+          }
+
+          var ghBtn = document.getElementById("githubReleaseBtn");
+          if (ghBtn && release.html_url) ghBtn.href = release.html_url;
+
+          if (qsAsset) {
+            document.getElementById("qsDownloadBtn").href = qsAsset.browser_download_url;
+            document.getElementById("qsFileName").textContent = qsAsset.name;
+            document.getElementById("qsFileSize").textContent = formatMB(qsAsset.size);
+            document.getElementById("sumQsName").textContent = qsAsset.name;
+            document.getElementById("psQuickCmd").textContent =
+              "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$p = Join-Path $env:USERPROFILE 'Desktop\\ODSremote-QuickSupport.exe'; Invoke-WebRequest '" +
+              qsAsset.browser_download_url +
+              "' -OutFile $p; Start-Process $p\"";
+          }
+
+          if (agentAsset) {
+            document.getElementById("agentDownloadBtn").href = agentAsset.browser_download_url;
+            document.getElementById("agentFileName").textContent = agentAsset.name;
+            document.getElementById("agentFileSize").textContent = formatMB(agentAsset.size);
+            document.getElementById("sumAgentName").textContent = agentAsset.name;
+          }
+
+          if (sumsAsset) {
+            fetch(sumsAsset.browser_download_url)
+              .then(function (r) { return r.ok ? r.text() : null; })
+              .then(function (text) {
+                if (!text) return;
+                text.split(/\r?\n/).forEach(function (line) {
+                  var m = line.trim().match(/^([a-f0-9]{64})\s+(.+)$/i);
+                  if (!m) return;
+                  if (/-qs\.exe$/i.test(m[2])) document.getElementById("sumQsHash").textContent = m[1];
+                  if (/-agent-install\.exe$/i.test(m[2])) document.getElementById("sumAgentHash").textContent = m[1];
+                });
+              })
+              .catch(function () {});
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>
